@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <style>
+        body {
+            background: #121212;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+        }
+        h2 {
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .start { background: green; color: white; }
+        .stop { background: red; color: white; }
+        .upload { background: blue; color: white; }
+        .url { background: orange; color: white; }
+        .logout { background: gray; color: white; }
+
+        .box {
+            background: #1e1e1e;
+            padding: 20px;
+            margin: 20px auto;
+            width: 60%;
+            border-radius: 10px;
+        }
+        input {
+            padding: 8px;
+            width: 70%;
+            border-radius: 5px;
+            border: none;
+        }
+        img {
+            margin-top: 15px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Welcome {{ user }}</h2>
+<button class="logout" onclick="location.href='/logout'">Logout</button>
+
+<div class="box">
+    <h3>Live Detection</h3>
+    <button class="start" onclick="startCam()">Start Camera</button>
+    <button class="stop" onclick="stopCam()">Stop Camera</button>
+    <br><br>
+    <img id="videoFeed" width="600">
+</div>
+
+<div class="box">
+    <h3>Upload Image</h3>
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <button class="upload">Detect</button>
+    </form>
+</div>
+
+<div class="box">
+    <h3>Detect from URL</h3>
+    <form action="/detect_url" method="POST">
+        <input type="text" name="image_url" placeholder="Enter Image URL" required>
+        <button class="url">Detect</button>
+    </form>
+</div>
+
+{% if img_path %}
+<div class="box">
+    <h3>Result</h3>
+    <img src="{{ img_path }}" width="600">
+</div>
+{% endif %}
+
+<script>
+function startCam() {
+    fetch('/start_camera');
+    document.getElementById("videoFeed").src = "/video";
+}
+
+function stopCam() {
+    fetch('/stop_camera');
+    document.getElementById("videoFeed").src = "";
+}
+</script>
+
+</body>
+</html>
